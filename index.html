@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Cosa puo' fare la pagina: solo i propri file e i server MQTT elencati in connect-src. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' wss://*.emqxsl.com:8084; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0d0a">
+<title>Desk Bot</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div id="face" class="off" aria-hidden="true"><i></i><i></i></div>
+  <p id="state" role="status">Non collegato</p>
+  <!-- qui, in futuro, il pulsante "chiama" (WebRTC) -->
+  <button id="openSetup" class="link" type="button">Impostazioni</button>
+</header>
+
+<main id="chat" hidden>
+  <form id="write">
+    <label for="text">Scrivi al robot</label>
+    <textarea id="text" rows="3" maxlength="160" enterkeyhint="send" placeholder="Il messaggio appare sul suo schermo"></textarea>
+    <div class="row">
+      <label class="dur">Resta visibile
+        <select id="dur"><option value="10">10 secondi</option><option value="30">30 secondi</option><option value="120">2 minuti</option></select>
+      </label>
+      <button id="send" class="main" type="submit">Invia</button>
+    </div>
+  </form>
+  <p id="result" role="status"></p>
+  <section id="presets" aria-label="Messaggi pronti"></section>
+</main>
+
+<main id="setup" hidden>
+  <form id="config" autocomplete="off">
+    <h1>Collega il tuo robot</h1>
+    <p>I dati restano solo su questo telefono.</p>
+    <label>Indirizzo del server <input id="host" inputmode="url" autocapitalize="none" spellcheck="false" required></label>
+    <label>Porta <input id="port" inputmode="numeric" pattern="[0-9]+" value="8084" required></label>
+    <label>Utente <input id="user" autocapitalize="none" spellcheck="false" required></label>
+    <label>Password <input id="pass" type="password" autocomplete="off" required></label>
+    <label>Nome del robot <input id="id" autocapitalize="none" spellcheck="false" pattern="[a-z0-9\-]+" required></label>
+    <p class="hint">Il nome si legge sul robot: apri il menu, tocca l'icona Wi-Fi, poi Info connessione.</p>
+    <button class="main" type="submit">Salva e collega</button>
+    <button id="forget" class="link" type="button">Cancella i dati da questo telefono</button>
+  </form>
+</main>
+
+<script src="lib/mqtt.min.js"></script>
+<script src="presets.js"></script>
+<script src="link.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

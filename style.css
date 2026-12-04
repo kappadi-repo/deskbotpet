@@ -1,0 +1,33 @@
+:root { color-scheme: dark; --bg: #0b0d0a; --panel: #1a1e17; --line: #3a4233; --text: #f2f5ee; --dim: #a9b2a0; --green: #9be12b; --red: #ff8a8f; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0 auto; max-width: 30rem; padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem max(1.5rem, env(safe-area-inset-bottom)); background: var(--bg); color: var(--text); font: 1.0625rem/1.45 system-ui, sans-serif; }
+header { display: grid; justify-items: center; gap: .5rem; margin-bottom: 1.5rem; text-align: center; }
+header p { margin: 0; }
+
+/* Gli occhi del robot: aperti se e' in linea, chiusi se non lo e' */
+#face { display: flex; gap: 2rem; align-items: center; height: 4.5rem; }
+#face i { width: 2.75rem; height: 3.5rem; border-radius: 1.25rem; background: var(--green); transition: height .25s, background .25s; }
+#face.off i { height: .35rem; background: var(--dim); }
+#face.on i { animation: blink 4.5s infinite; }
+@keyframes blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.08); } }
+@media (prefers-reduced-motion: reduce) { #face i { animation: none !important; transition: none; } }
+
+label { display: block; color: var(--dim); }
+textarea, input, select { width: 100%; margin-top: .35rem; padding: .75rem .9rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--panel); color: var(--text); font: inherit; }
+textarea { resize: vertical; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.row { display: flex; gap: .75rem; align-items: end; margin-top: .75rem; }
+.row > * { flex: 1; }
+button { min-height: 3rem; padding: .6rem 1rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--panel); color: var(--text); font: inherit; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+.main { border-color: var(--green); background: var(--green); color: #14200a; font-weight: 650; }
+.link { border: 0; background: none; color: var(--dim); text-decoration: underline; text-underline-offset: .2em; }
+#result { min-height: 1.5rem; margin: .75rem 0; color: var(--dim); }
+#result.good { color: var(--green); }
+#result.bad { color: var(--red); }
+#presets { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+#presets button { display: flex; gap: .6rem; align-items: center; text-align: left; line-height: 1.2; }
+h1 { margin: 0; font-size: 1.4rem; text-wrap: balance; }
+#config { display: grid; gap: 1rem; }
+#config p { margin: 0; color: var(--dim); }
