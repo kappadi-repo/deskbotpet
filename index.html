@@ -6,8 +6,10 @@
 <!-- Cosa puo' fare la pagina: solo i propri file e i server MQTT elencati in connect-src. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' wss://*.emqxsl.com:8084; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b0d0a">
-<title>Desk Bot</title>
+<meta name="theme-color" content="#141a33">
+<title>Doth</title>
+<meta name="apple-mobile-web-app-title" content="Doth">
+<meta name="application-name" content="Doth">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -15,24 +17,30 @@
 </head>
 <body>
 <header>
-  <div id="face" class="off" aria-hidden="true"><i></i><i></i></div>
-  <p id="state" role="status">Non collegato</p>
-  <!-- qui, in futuro, il pulsante "chiama" (WebRTC) -->
-  <button id="openSetup" class="link" type="button">Impostazioni</button>
+  <div class="top">
+    <span class="name"><img src="icons/logo.svg" alt="" width="28" height="28">Doth</span>
+    <!-- qui, in futuro, il pulsante "chiama" (WebRTC) -->
+    <button id="openSetup" class="icon" type="button" aria-label="Impostazioni"></button>
+  </div>
+  <!-- Il display tondo del robot: l'aspetto degli occhi segue lo stato (data-look) -->
+  <div id="face" data-look="off" aria-hidden="true"><i></i><i></i><b class="cheek"></b><b class="cheek"></b><span id="preview"></span></div>
+  <p id="state" role="status" data-look="off">Non collegato</p>
 </header>
 
 <main id="chat" hidden>
   <form id="write">
     <label for="text">Scrivi al robot</label>
     <textarea id="text" rows="3" maxlength="160" enterkeyhint="send" placeholder="Il messaggio appare sul suo schermo"></textarea>
+    <p id="count" aria-hidden="true">0 / 160</p>
     <div class="row">
-      <label class="dur">Resta visibile
-        <select id="dur"><option value="10">10 secondi</option><option value="30">30 secondi</option><option value="120">2 minuti</option></select>
+      <label class="dur"><span class="sr">Resta visibile</span>
+        <select id="dur"><option value="10">⏱ 10 secondi</option><option value="30">⏱ 30 secondi</option><option value="120">⏱ 2 minuti</option></select>
       </label>
       <button id="send" class="main" type="submit">Invia</button>
     </div>
   </form>
   <p id="result" role="status"></p>
+  <h2>Messaggi pronti</h2>
   <section id="presets" aria-label="Messaggi pronti"></section>
 </main>
 
