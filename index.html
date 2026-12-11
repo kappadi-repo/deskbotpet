@@ -42,6 +42,19 @@
   <p id="result" role="status"></p>
   <h2>Messaggi pronti</h2>
   <section id="presets" aria-label="Messaggi pronti"></section>
+  <!-- Brani sul robot (brani.js): la grafica di questa sezione e' ancora da fare -->
+  <section id="brani" aria-label="Brani sul robot" hidden>
+    <h2>Brani</h2>
+    <ul id="braniList"></ul>
+    <label>Carica un brano (.dbp, preparato sul PC) <input id="branoFile" type="file" accept=".dbp"></label>
+    <label><input id="branoSuo" type="checkbox"> Brano di una modalità (lo usa il robot da solo)</label>
+    <progress id="branoBar" max="1" value="0" hidden></progress>
+    <div class="row">
+      <button id="branoGo" class="main" type="button">Carica</button>
+      <button id="braniRefresh" type="button">Aggiorna</button>
+    </div>
+    <p id="braniState" role="status"></p>
+  </section>
 </main>
 
 <main id="setup" hidden>
@@ -63,5 +76,6 @@
 <script src="presets.js"></script>
 <script src="link.js"></script>
 <script src="app.js"></script>
+<script src="brani.js"></script>
 </body>
 </html>
