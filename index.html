@@ -55,6 +55,17 @@
     </div>
     <p id="braniState" role="status"></p>
   </section>
+  <!-- Vocali col robot (vocale.js): solo il minimo per funzionare, la grafica e' da fare -->
+  <section id="vocale" aria-label="Vocali col robot" hidden>
+    <h2>Vocali</h2>
+    <div class="row">
+      <button id="vocaleRec" class="main" type="button">🎤 Registra</button>
+      <button id="vocaleAsk" type="button">Ascolta il robot</button>
+    </div>
+    <progress id="vocaleBar" max="1" value="0" hidden></progress>
+    <button id="vocalePlay" type="button" hidden>▶ Senti il vocale del robot</button>
+    <p id="vocaleState" role="status"></p>
+  </section>
 </main>
 
 <main id="setup" hidden>
@@ -77,5 +88,6 @@
 <script src="link.js"></script>
 <script src="app.js"></script>
 <script src="brani.js"></script>
+<script src="vocale.js"></script>
 </body>
 </html>
